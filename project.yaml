@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../schema/project.schema.json
+project:
+  name: t_beam_desktop_cradle
+  description: "T Beam Desktop Cradle parametric CAD project"
+  default_zip: t_beam_desktop_cradle.zip
+  printer: ender_3_pro
+  version: 0.1.0
+  # default_variant: default  # Variant built when --variant is omitted (see variants/*.yaml)
+  # builder: t_beam_desktop_cradle  # Optional: reuse another project's geometry.py
+
+# palette:  # Named colors usable in filament_colors / part colors / viewer colors
+#   accent: "#C92A2A"
+
+parameters:
+  base:
+    width: 40.0
+    depth: 40.0
+    height: 20.0
+    fillet_radius: 2.0
+
+exports:
+  cad:
+    - stem: 1_t_beam_desktop_cradle_main_body
+      part: main_body
+  threemf:
+    - stem: t_beam_desktop_cradle_all
+      plates:
+        - name: Plate 1 (Main Body)
+          objects:
+            - name: main_body
+              parts:
+                - part: main_body
+                  name: main_body
+                  extruder: 1
+
+viewer:
+  - name: obj_1_main_body
+    part: main_body
